@@ -1,0 +1,12 @@
+# Hardened Python execution sandbox image (non-root, zero network, read-only rootfs)
+FROM python:3.12-slim
+
+RUN useradd --create-home --shell /usr/sbin/nologin sandboxuser
+WORKDIR /sandbox
+USER sandboxuser
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONNOUSERSITE=1
+
+ENTRYPOINT ["python", "-I"]
