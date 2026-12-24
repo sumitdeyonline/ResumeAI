@@ -10,12 +10,12 @@ from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile, 
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.db import get_db
+from app.db import get_db 
 from app.harness.acceptance import run_acceptance_suite
 from app.harness.agent_harness import (
     get_agent_harness,
     get_run_checkpoints,
-    list_recoverable_runs,
+    list_recoverable_runs, 
 )
 from app.harness.context_engine import (
     SAMPLE_RESUME_TEXT,

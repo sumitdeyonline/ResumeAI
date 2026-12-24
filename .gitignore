@@ -18,6 +18,7 @@ frontend/node_modules/
 frontend/dist/
 
 # Env & secrets
+certs/
 .env
 backend/.env
 frontend/.env.local
