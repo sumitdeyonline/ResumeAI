@@ -30,13 +30,13 @@ const NAV_ITEMS: Array<{
   icon: React.FC<{ className?: string }>;
   ownerOnly?: boolean;
 }> = [
-  { key: "chat", label: "Profile RAG Chat", icon: MessageSquare },
-  { key: "resume", label: "Resume & Context Studio", icon: FileText },
-  { key: "builder", label: "JD Resume Builder", icon: Wand2, ownerOnly: true },
-  { key: "observability", label: "Observability & Traces", icon: Activity },
-  { key: "security", label: "Security & Sandbox", icon: Shield },
-  { key: "acceptance", label: "Acceptance Checklist", icon: ClipboardCheck },
-];
+    { key: "chat", label: "Profile Chat", icon: MessageSquare },
+    { key: "resume", label: "Resume & Context Studio", icon: FileText },
+    { key: "builder", label: "JD Resume Builder", icon: Wand2, ownerOnly: true },
+    { key: "observability", label: "Observability & Traces", icon: Activity },
+    { key: "security", label: "Security & Sandbox", icon: Shield },
+    { key: "acceptance", label: "Acceptance Checklist", icon: ClipboardCheck },
+  ];
 
 function readShareTokenFromUrl(): string | null {
   const params = new URLSearchParams(window.location.search);
@@ -84,7 +84,7 @@ export default function App({ authConfig, auth0 }: AppProps) {
       setAuthLoading(false);
       return;
     }
-    api.health().then(setHealth).catch(() => {});
+    api.health().then(setHealth).catch(() => { });
 
     // 1. Wait for Auth0 SDK redirect/session check if Auth0 is enabled
     if (auth0 && auth0.isLoading) {
@@ -325,11 +325,10 @@ export default function App({ authConfig, auth0 }: AppProps) {
               <button
                 key={item.key}
                 onClick={() => setActiveNav(item.key)}
-                className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium transition ${
-                  active
+                className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium transition ${active
                     ? "bg-indigo-600/20 text-indigo-300 ring-1 ring-indigo-500/40"
                     : "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
-                }`}
+                  }`}
               >
                 <Icon className="h-4 w-4" />
                 {item.label}
