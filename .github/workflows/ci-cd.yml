@@ -83,6 +83,9 @@ jobs:
             mkdir -p /opt/resumeai/backend/data/uploads
             chown -R 1000:1000 /opt/resumeai/backend/data
 
+            echo "==> Detaching retail-caddy from legacy network if present..."
+            docker network disconnect resumeai_resumeai_internal retail-caddy 2>/dev/null || true
+
             echo "==> Rebuilding and restarting ResumeAI Docker stack..."
             docker compose -f docker-compose.prod.yml up -d --build --remove-orphans
 
