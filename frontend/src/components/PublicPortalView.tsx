@@ -32,7 +32,7 @@ const RECRUITER_PROMPTS = [
   "Give me an executive summary of this candidate's background.",
   "How many years of experience do they have and what were their key achievements?",
   "What are their strongest technical skills and architectures built?",
-  "Summarize their education, certifications, and publications.",
+  // "Summarize their education, certifications, and publications.",
 ];
 
 export const PublicPortalView: React.FC<PublicPortalViewProps> = ({
@@ -132,19 +132,19 @@ export const PublicPortalView: React.FC<PublicPortalViewProps> = ({
               <Bot className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-bold text-slate-100">ResumeAI Profile Search</p>
-              <p className="text-[11px] text-slate-400">Shared via: {profile.label}</p>
+              <p className="text-sm font-bold text-slate-100">Profile Search</p>
+              {/* <p className="text-[11px] text-slate-400">Shared via: {profile.label}</p> */}
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-[11px]">
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-1 font-medium text-emerald-300 ring-1 ring-emerald-500/30">
+            {/* <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-1 font-medium text-emerald-300 ring-1 ring-emerald-500/30">
               <ShieldCheck className="h-3.5 w-3.5" />
               Verified Grounded AI
             </span>
             <span className="rounded-full bg-slate-800 px-2.5 py-1 font-mono text-slate-300">
               {profile.queries_remaining}/{profile.max_queries} queries left
-            </span>
+            </span> */}
             {profile.expires_at && (
               <span className="inline-flex items-center gap-1 rounded-full bg-slate-800 px-2.5 py-1 text-slate-400">
                 <Clock className="h-3 w-3" />
@@ -194,7 +194,7 @@ export const PublicPortalView: React.FC<PublicPortalViewProps> = ({
                 Ask any question about {profile.candidate_name}&apos;s resume
               </p>
               <p className="mt-1 text-xs text-slate-400">
-                Every answer is grounded strictly in the candidate&apos;s resume, independently verified, and backed by exact source citations.
+                Every response is grounded in the candidate's resume, factually validated, and supported by exact source citations.
               </p>
               <div className="mt-5 grid grid-cols-1 gap-2 text-left sm:grid-cols-2">
                 {RECRUITER_PROMPTS.map((prompt, i) => (
@@ -226,11 +226,10 @@ export const PublicPortalView: React.FC<PublicPortalViewProps> = ({
 
                 <div className="flex items-start gap-2.5">
                   <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                      r.guardrail_blocked
-                        ? "bg-rose-500/20 text-rose-400"
-                        : "bg-emerald-500/20 text-emerald-400"
-                    }`}
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${r.guardrail_blocked
+                      ? "bg-rose-500/20 text-rose-400"
+                      : "bg-emerald-500/20 text-emerald-400"
+                      }`}
                   >
                     {r.guardrail_blocked ? (
                       <ShieldAlert className="h-4 w-4" />

@@ -310,8 +310,8 @@ export default function App({ authConfig, auth0 }: AppProps) {
             <Bot className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-sm font-bold tracking-tight text-slate-100">ResumeAI</h1>
-            <p className="text-[11px] text-slate-400">RAG Agent Harness v1.0</p>
+            <h1 className="text-sm font-bold tracking-tight text-slate-100">Resume AI</h1>
+            <p className="text-[11px] text-slate-400">Build Smarter Resumes</p>
           </div>
         </div>
 
@@ -326,8 +326,8 @@ export default function App({ authConfig, auth0 }: AppProps) {
                 key={item.key}
                 onClick={() => setActiveNav(item.key)}
                 className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium transition ${active
-                    ? "bg-indigo-600/20 text-indigo-300 ring-1 ring-indigo-500/40"
-                    : "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
+                  ? "bg-indigo-600/20 text-indigo-300 ring-1 ring-indigo-500/40"
+                  : "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
                   }`}
               >
                 <Icon className="h-4 w-4" />
