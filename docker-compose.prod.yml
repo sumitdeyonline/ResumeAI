@@ -9,7 +9,7 @@ services:
     environment:
       DATABASE_PATH: /app/data/resumeai.db
       UPLOAD_DIR: /app/data/uploads
-      CORS_ORIGINS: https://162.35.48.236:8088
+      CORS_ORIGINS: https://resume.sumitdey.online
     volumes:
       - /opt/resumeai/backend/data:/app/data
     read_only: true
@@ -31,12 +31,11 @@ services:
       context: .
       dockerfile: Dockerfile.frontend
     ports:
-      - "8088:443"
+      - "127.0.0.1:8088:80"
     depends_on:
       - resumeai-backend
     volumes:
       - /opt/resumeai/nginx.prod.conf:/etc/nginx/conf.d/default.conf:ro
-      - /etc/letsencrypt:/etc/letsencrypt:ro
     read_only: true
     tmpfs:
       - /var/cache/nginx
@@ -56,4 +55,5 @@ services:
 
 networks:
   resumeai_internal:
+    name: resumeai_internal
     driver: bridge
