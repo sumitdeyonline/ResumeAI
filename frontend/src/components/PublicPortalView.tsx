@@ -301,7 +301,7 @@ export const PublicPortalView: React.FC<PublicPortalViewProps> = ({
           {sending && (
             <div className="flex items-center gap-2 text-xs text-slate-400">
               <Sparkles className="h-4 w-4 animate-spin text-indigo-400" />
-              Searching verified resume sections...
+              Searching verified resume sections..
             </div>
           )}
           <div ref={bottomRef} />
