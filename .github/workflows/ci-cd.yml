@@ -87,7 +87,7 @@ jobs:
             docker network disconnect resumeai_resumeai_internal retail-caddy 2>/dev/null || true
 
             echo "==> Rebuilding and restarting ResumeAI Docker stack..."
-            docker compose -f docker-compose.prod.yml up -d --build --remove-orphans
+            docker compose -f docker-compose.prod.yml up -d --build --force-recreate --remove-orphans
 
             echo "==> Ensuring retail-caddy is attached to ResumeAI Docker network..."
             RESUME_NET=$(docker inspect resumeai-frontend --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}' | head -n 1)
@@ -103,8 +103,12 @@ jobs:
                 break
               fi
               if [ "$i" -eq 15 ]; then
-                echo "==> Internal health check FAILED! Recent container logs:"
-                docker compose -f docker-compose.prod.yml logs --tail=60
+                echo "==> Internal health check FAILED!"
+                docker ps -a --filter "name=resumeai"
+                echo "--- resumeai-backend logs ---"
+                docker logs resumeai-backend --tail=50 || true
+                echo "--- resumeai-frontend logs ---"
+                docker logs resumeai-frontend --tail=25 || true
                 exit 1
               fi
               sleep 2
