@@ -86,17 +86,39 @@ jobs:
             echo "==> Rebuilding and restarting ResumeAI Docker stack..."
             docker compose -f docker-compose.prod.yml up -d --build --remove-orphans
 
-            echo "==> Waiting for backend health check..."
+            echo "==> Ensuring retail-caddy is attached to ResumeAI Docker network..."
+            RESUME_NET=$(docker inspect resumeai-frontend --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}' | head -n 1)
+            if [ -n "$RESUME_NET" ] && docker ps --format '{{.Names}}' | grep -qx "retail-caddy"; then
+              docker network connect "$RESUME_NET" retail-caddy 2>/dev/null || true
+              docker exec retail-caddy caddy reload --config /etc/caddy/Caddyfile || true
+            fi
+
+            echo "==> Waiting for internal loopback health check (http://127.0.0.1:8088/api/health)..."
             for i in $(seq 1 15); do
-              if curl -fsSk https://127.0.0.1:8088/api/health > /dev/null; then
-                echo "==> Health check passed!"
-                curl -fsSk https://127.0.0.1:8088/api/health
-                echo ""
+              if curl -fsS http://127.0.0.1:8088/api/health > /dev/null; then
+                echo "==> Internal health check passed!"
                 break
               fi
               if [ "$i" -eq 15 ]; then
-                echo "==> Health check FAILED! Recent container logs:"
+                echo "==> Internal health check FAILED! Recent container logs:"
                 docker compose -f docker-compose.prod.yml logs --tail=60
+                exit 1
+              fi
+              sleep 2
+            done
+
+            echo "==> Verifying public HTTPS via Caddy (https://resume.sumitdey.online/api/health)..."
+            for i in $(seq 1 10); do
+              if curl -fsS https://resume.sumitdey.online/api/health > /dev/null; then
+                echo "==> Public HTTPS health check passed!"
+                curl -fsS https://resume.sumitdey.online/api/health
+                echo ""
+                break
+              fi
+              if [ "$i" -eq 10 ]; then
+                echo "==> Public HTTPS health check FAILED (502/Caddy issue)! Recent Caddy & ResumeAI logs:"
+                docker logs retail-caddy --tail=30 || true
+                docker compose -f docker-compose.prod.yml logs --tail=40
                 exit 1
               fi
               sleep 2
